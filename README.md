@@ -1,193 +1,81 @@
-# 🧬 COMPUTATIONAL DETECTION OF VIRULENCE FACTORS IN MICROBIAL GENOMES
+# Virulence Factor Discovery in Bacterial Genomes
 
-A comprehensive bioinformatics project for analyzing and predicting virulence factors in bacterial genomes. This project combines machine learning research with a production-ready web application for genomic analysis.
+This repository contains research notebooks and documentation for a computational
+pipeline that prioritizes candidate bacterial virulence factors. The research workflow
+combines protein-language-model representations with sequence-homology and protein-domain
+evidence. A separate web application prototype is retained in `web-app/`.
 
-## 📋 Project Overview
+## Research workflow
 
-This repository contains two complementary components:
+The current research workflow uses Prodigal gene calls, an ESM-2-based protein
+representation, and a learned model to combine sequence and annotation evidence. Its
+reported results, methods, and limitations are described in the
+[research paper draft](research_paper.md). The draft reports experiments on one target
+genome and identifies important limitations, including housekeeping-protein matches and
+the need for validation on independently annotated genomes. The reported performance
+should therefore be interpreted in the context of those limitations, not as clinical or
+diagnostic validation.
 
-### 1. **Research & Analysis Pipeline** (Jupyter Notebook)
-- Machine learning model development and training
-- Exploratory data analysis of virulence factors
-- Database preparation and feature engineering
-- Model evaluation and validation
+### Notebooks
 
-### 2. **Web Application** (`web-app/` folder)
-- Interactive web interface for ORF analysis
-- Real-time genome sequence processing
-- Machine learning-based virulence prediction
-- Integrated BLAST and alignment tools
-- AI-powered chatbot for user assistance
+| Notebook | Purpose |
+|---|---|
+| [`esm2_virulence_model_training.ipynb`](esm2_virulence_model_training.ipynb) | Train the ESM-2-based model and run the research workflow. |
+| [`esm2_virulence_model_results_and_diagnostics.ipynb`](esm2_virulence_model_results_and_diagnostics.ipynb) | Load trained artifacts and analyze predictions and model behavior. |
+| [`leakage_aware_validation_pipeline.ipynb`](leakage_aware_validation_pipeline.ipynb) | Investigate homology-aware validation and address issues in earlier experiments. |
+| [`prodigal_genome_validation_and_housekeeping_analysis.ipynb`](prodigal_genome_validation_and_housekeeping_analysis.ipynb) | Validate Prodigal gene calls and examine housekeeping-family matches. |
+| [`legacy_orf_virulence_analysis.ipynb`](legacy_orf_virulence_analysis.ipynb) | Earlier ORF-based analysis, retained for historical comparison. |
 
-## 🔬 Complete Analysis Pipeline
+These notebooks were developed for a hosted notebook environment and may rely on
+research data and model artifacts stored outside this repository. See the
+[data and artifact guide](data_and_artifact_guide.md) and
+[data-source links](Data_links.txt) before running them. Notebook execution may require
+additional tools and packages beyond those in the root
+[`requirements.txt`](requirements.txt).
 
-### Phase 1: Data Collection & Preparation
-1. **Input Data Sources** (see `Data_links.txt`):
-   - `test_sample.fna`: Genome contigs in FASTA format
-   - `VF_positive_subset_final_2.faa`: Known virulence factor proteins (positive training set)
-   - `VF_negative_subset_final.faa`: Non-virulence factor proteins (negative training set)
-   - `vfdb_proteins.faa`: VFDB database for BLAST comparisons
-   - `Pfam-A.hmm`: Pfam database for domain prediction
+## Repository contents
 
-### Phase 2: Model Development (Notebook Analysis)
-Located in `Bioinformatics_project.ipynb`:
-- ORF extraction from genome sequences
-- Feature extraction (sequence properties, protein domains)
-- Machine learning model training (Random Forest classifier)
-- Cross-validation and performance metrics
-- Model export for production use
+| Path | Description |
+|---|---|
+| [`research_paper.md`](research_paper.md) | Detailed manuscript draft describing methods, reported results, and limitations. |
+| [`project_overview.md`](project_overview.md) | Concise overview of the research objective and pipeline. |
+| [`data_and_artifact_guide.md`](data_and_artifact_guide.md) | Guide to the project data and externally stored artifacts. |
+| [`Data_links.txt`](Data_links.txt) | External project-data and database links. |
+| [`virulence_factor_pipeline_poster.pdf`](virulence_factor_pipeline_poster.pdf) | Project poster. |
+| [`web-app/`](web-app/) | Separate web application prototype and its setup documentation. |
 
-**Generated Outputs:**
-- `predicted_orfs.faa`: Extracted ORF sequences
-- `ORF_ML_predictions.csv`: Prediction results with probabilities
-- `pfam_hits.tbl`: HMMER domain scan results
-- `rf_model.pkl`: Trained ML model (exported to web app)
+Large datasets, trained weights, and intermediate analysis artifacts are not all
+included in this repository. Consult the data guide for their availability and
+provenance. Confirm the applicable database and dataset terms before redistribution or
+publication.
 
-### Phase 3: Web Application Deployment
-Located in `web-app/` folder:
+## Web application prototype
 
-**Features:**
-- 🧬 **ORF Prediction**: Automated open reading frame detection
-- 🤖 **ML Classification**: Virulence factor probability scoring
-- 🔍 **BLAST Analysis**: Comparison against VFDB (planned feature)
-- 📊 **Results Visualization**: Interactive charts and detailed reports
-- 💬 **AI Chatbot**: Context-aware assistance using Groq LLM
-- 📄 **Export Options**: Download results in multiple formats
+The `web-app/` directory contains a separate interactive prototype with its own
+implementation and setup instructions in [`web-app/README.md`](web-app/README.md).
+Its features and scoring approach are not interchangeable with the research workflow
+described in the manuscript.
 
-**Technology Stack:**
-- **Backend**: Python (FastAPI), BioPython, scikit-learn
-- **Frontend**: React + Vite, modern responsive UI
-- **ML Model**: Random Forest classifier trained on VFDB data
-- **AI Integration**: Groq API for intelligent chat assistance
+## Setup
 
-## 🚀 Getting Started
+For the small set of root-level Python dependencies:
 
-### For Research & Analysis:
 ```bash
-# View the analysis notebook
-jupyter notebook Bioinformatics_project.ipynb
-
-# Install research dependencies
-pip install -r Requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### For Web Application:
-```bash
-cd web-app
+For notebook-specific dependencies and external tools, use the relevant notebook setup
+cells and consult the data guide. To run the web application, follow
+[`web-app/START_HERE.md`](web-app/START_HERE.md).
 
-# See detailed setup instructions
-cat START_HERE.md
+## Publication and reproducibility
 
-# Quick start
-# Backend setup
-cd backend
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r requirements.txt
-python app.py
+This repository contains a research-paper draft, not a published article. Before
+publication, verify all reported metrics against the final analysis, document the
+versions and provenance of external datasets and model artifacts, and provide the
+validation needed to support claims about generalization. No DOI or formal citation is
+available in this repository.
 
-# Frontend setup (new terminal)
-cd frontend
-npm install
-npm run dev
-```
+## Author
 
-Full setup instructions are in [`web-app/START_HERE.md`](web-app/START_HERE.md)
-
-## 📊 Project Structure
-
-```
-Bioinformatics-project/
-├── README.md                          # This file - project overview
-├── Bioinformatics_project.ipynb       # Research notebook & ML training
-├── Requirements.txt                   # Python dependencies for research
-├── Data_links.txt                     # Links to download databases
-├── Project Description                # Detailed project documentation
-│
-└── web-app/                          # Production web application
-    ├── README.md                     # Web app specific documentation
-    ├── START_HERE.md                 # Setup guide for web app
-    ├── SETUP.md                      # Quick setup instructions
-    ├── backend/                      # FastAPI server
-    │   ├── app.py                   # Main API application
-    │   ├── requirements.txt         # Backend dependencies
-    │   ├── models/                  # ML models (rf_model.pkl)
-    │   ├── services/                # Analysis services
-    │   └── databases/               # VFDB data (future)
-    └── frontend/                     # React application
-        ├── src/
-        ├── package.json
-        └── vite.config.js
-```
-
-## 🔗 Data & External Resources
-
-Large database files are managed externally. Download links and instructions are provided in [`Data_links.txt`](Data_links.txt).
-
-**Required Databases:**
-- **VFDB** (Virulence Factor Database): Protein sequences for BLAST analysis
-- **Pfam-A**: HMM profiles for protein domain prediction
-
-**Note**: For production deployment, database integration is planned for future development phases.
-
-## 🧪 Workflow Integration
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│  Research Phase (Jupyter Notebook)                          │
-│  • Data exploration & preprocessing                          │
-│  • Feature engineering                                       │
-│  • Model training & validation                               │
-│  • Export trained model → rf_model.pkl                       │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│  Production Phase (Web Application)                          │
-│  • Load trained model                                        │
-│  • User uploads genome FASTA                                 │
-│  • ORF prediction & feature extraction                       │
-│  • ML-based virulence scoring                                │
-│  • Interactive results display                               │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## 🛠️ Technologies Used
-
-**Research Pipeline:**
-- Python 3.x
-- Jupyter Notebook
-- BioPython
-- scikit-learn
-- pandas, numpy
-- HMMER, BLAST+
-
-**Web Application:**
-- **Backend**: Python, FastAPI, BioPython, scikit-learn
-- **Frontend**: React 18, Vite, React Router
-- **AI**: Groq API (LLaMA models)
-- **Visualization**: Recharts, modern CSS
-
-## 📈 Future Development
-
-**Current Status:**
-- ✅ Core ORF prediction and ML classification
-- ✅ Interactive web interface
-- ✅ AI-powered chatbot assistance
-
-**Planned Enhancements:**
-
-Future work will include secretion system classification, virulence regulation analysis, and explainable AI (XAI) to improve biological insight and model transparency.
-
-## 👤 Author
-
-**Yousef Eldeeb**
-- GitHub: [@YousefEldeeb787](https://github.com/YousefEldeeb787)
-
----
-
-**Quick Links:**
-- 📓 [Analysis Notebook](Bioinformatics_project.ipynb)
-- 🌐 [Web App Documentation](web-app/README.md)
-- 🚀 [Setup Guide](web-app/START_HERE.md)
-- 📦 [Data Sources](Data_links.txt)
+Yousef Eldeeb · [@YousefEldeeb787](https://github.com/YousefEldeeb787)

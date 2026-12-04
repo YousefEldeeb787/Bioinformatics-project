@@ -1,8 +1,11 @@
-# VF Discovery Pipeline — Drive Contents & Onboarding Report
+# Research Data and Artifact Guide
 
-*For anyone picking this project up fresh. Read this before touching any file.*
+This guide describes externally stored project data and model artifacts. Review it before
+running the research notebooks.
 
-#### the Links: https://drive.google.com/drive/folders/1tpo-2HEaxEHNxwhErnWmaRIeCaoE4FHS?usp=sharing
+## External data folder
+
+[Open the project data folder on Google Drive](https://drive.google.com/drive/folders/1tpo-2HEaxEHNxwhErnWmaRIeCaoE4FHS?usp=sharing).
 
 ## What This Project Is
 
@@ -111,18 +114,18 @@ existing genome. They'd only need rebuilding if the training data itself changed
    important finding of the project so far.** Some VFDB entries are conserved
    housekeeping proteins (EF-Tu, ABC transporters, chaperonins, ATP synthase, elongation
    factors), not virulence-specific. Model 3 mostly discounts these correctly, but not
-   reliably — **chaperonins/heat-shock proteins are the worst case: the typical hit to
+   reliably. **Chaperonins/heat-shock proteins are the worst case: the typical hit to
    this family already scores above the high-confidence threshold (median 0.856).** ABC
-   transporters are the best-behaved (median 0.023). Full breakdown and methodology is in
-   the README.
+   transporters are the best-behaved (median 0.023). See the
+   [research paper draft](research_paper.md) for the full analysis.
 
 3. **The multi-genome validation attempt failed** (BLAST database missing in that
    session, Pfam features hardcoded to zero) — the numbers from that run should be
    ignored; it needs to be rerun properly before any generalization claims can be made.
 
-4. Several specific technical bugs were found and fixed — full list in the README's
-   "Known Issues, Fixed" section (BLAST self-hit leakage, 13-column TSV parsing,
-   `hmmscan` vs `hmmsearch` column swap, truncated HMM file, ID-remap mismatches).
+4. Several technical issues were found and fixed during development, including BLAST
+   self-hit leakage, TSV parsing, HMMER output interpretation, a truncated HMM file, and
+   gene-ID mismatches. See the [research paper draft](research_paper.md) for details.
 
 
 
@@ -137,5 +140,5 @@ generation, or model training. Regenerating any of these from scratch takes real
 time/compute and should only be done if you're intentionally changing the underlying
 genome, gene-calling method, or training data.
 
-**Read the full README** (`README.md`, alongside this file) for complete technical detail
-on every model, result, and limitation summarized above.
+Start with the repository [README](README.md) for navigation, and consult the
+[research paper draft](research_paper.md) for methods, results, and limitations.
