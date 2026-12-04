@@ -321,8 +321,13 @@ External tools: `prodigal`, `ncbi-blast+`, `hmmer`.
 
 ## Usage
 
-Run the pipeline cell-by-cell in Google Colab. It loads all precomputed checkpoints from
-Drive and performs inference only by default — no retraining or re-embedding unless the
-underlying gene set changes (e.g. a new genome, or switching ORF-calling methods), in
-which case Stage 1 embeddings must be regenerated for the new gene set (Stage 1 itself is
-not retrained — only applied).
+For the current reproducible analysis, use
+[`final_leakage_aware_virulence_pipeline.ipynb`](final_leakage_aware_virulence_pipeline.ipynb).
+It rebuilds the analysis using the documented corrections and requires the external
+training data, genome data, and scan outputs listed in its introduction. Run its smoke
+test before a full analysis. Update the results in this draft from a completed full run
+before publication; the notebook does not replace the need for independent validation.
+
+## Authors
+
+Yousef Eldeeb and Yehya Mohamed
