@@ -3,7 +3,8 @@
 This repository contains research notebooks and documentation for a computational
 pipeline that prioritizes candidate bacterial virulence factors. The research workflow
 combines protein-language-model representations with sequence-homology and protein-domain
-evidence. A separate web application prototype is retained in `web-app/`.
+evidence. The project authors are Yousef Eldeeb and Yehya Mohamed. A separate web
+application prototype is retained in `web-app/`.
 
 ## Research workflow
 
@@ -16,13 +17,28 @@ the need for validation on independently annotated genomes. The reported perform
 should therefore be interpreted in the context of those limitations, not as clinical or
 diagnostic validation.
 
+### Recommended notebook
+
+Use [`final_leakage_aware_virulence_pipeline.ipynb`](final_leakage_aware_virulence_pipeline.ipynb)
+as the primary notebook for a clean, updated analysis. It incorporates the identified
+pipeline corrections, including coordinate-aware Prodigal gene calls, consistent domain
+features, homology-aware data splits, BLAST leakage checks, and multi-seed evaluation.
+Set the notebook's smoke-test option to `True` and run it first; then disable smoke mode
+for the full run. This notebook requires the external input files listed in its
+introduction and a hosted environment with the required compute and tools.
+
+The notebook addresses known analysis and implementation issues; it does not resolve
+open scientific limitations such as validation on independently annotated genomes.
+Reconcile the manuscript's reported results with the outputs from a full run before
+publication.
+
 ### Notebooks
 
 | Notebook | Purpose |
 |---|---|
 | [`esm2_virulence_model_training.ipynb`](esm2_virulence_model_training.ipynb) | Train the ESM-2-based model and run the research workflow. |
 | [`esm2_virulence_model_results_and_diagnostics.ipynb`](esm2_virulence_model_results_and_diagnostics.ipynb) | Load trained artifacts and analyze predictions and model behavior. |
-| [`leakage_aware_validation_pipeline.ipynb`](leakage_aware_validation_pipeline.ipynb) | Investigate homology-aware validation and address issues in earlier experiments. |
+| [`final_leakage_aware_virulence_pipeline.ipynb`](final_leakage_aware_virulence_pipeline.ipynb) | Recommended current end-to-end rerun with leakage-aware validation and documented corrections. |
 | [`prodigal_genome_validation_and_housekeeping_analysis.ipynb`](prodigal_genome_validation_and_housekeeping_analysis.ipynb) | Validate Prodigal gene calls and examine housekeeping-family matches. |
 | [`legacy_orf_virulence_analysis.ipynb`](legacy_orf_virulence_analysis.ipynb) | Earlier ORF-based analysis, retained for historical comparison. |
 
@@ -76,6 +92,7 @@ versions and provenance of external datasets and model artifacts, and provide th
 validation needed to support claims about generalization. No DOI or formal citation is
 available in this repository.
 
-## Author
+## Authors
 
-Yousef Eldeeb · [@YousefEldeeb787](https://github.com/YousefEldeeb787)
+- Yousef Eldeeb · [@YousefEldeeb787](https://github.com/YousefEldeeb787)
+- Yehya Mohamed

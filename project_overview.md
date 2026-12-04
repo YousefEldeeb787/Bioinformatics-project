@@ -1,5 +1,7 @@
 # Project Overview
 
+**Authors:** Yousef Eldeeb and Yehya Mohamed
+
 ## Research objective
 
 This project investigates computational methods for prioritizing candidate virulence
